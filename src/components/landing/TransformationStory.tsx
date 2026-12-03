@@ -119,7 +119,7 @@ export default function TransformationStory() {
             </h2>
             <p style={{ fontSize: '0.85rem', color: 'oklch(0.48 0 0)', lineHeight: 1.7 }}>
               Started with Notepad on Windows XP. Still learning. That's the whole story
-              — 8 years compressed into 6 stops.
+              — 11 years compressed into 6 stops.
             </p>
           </div>
 

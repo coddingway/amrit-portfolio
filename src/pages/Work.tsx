@@ -411,7 +411,7 @@ export default function Work() {
       }}>
         <div>
           <p style={{ fontSize:'0.75rem', color:'oklch(0.40 0 0)', marginBottom:'0.3rem' }}>
-            40+ projects delivered across 8 years
+            40+ projects delivered across 11 years
           </p>
           <p style={{ fontSize:'clamp(1rem,2vw,1.15rem)', fontWeight:700, color:'oklch(0.88 0 0)', letterSpacing:'-0.02em' }}>
             Want to see more or discuss a project?

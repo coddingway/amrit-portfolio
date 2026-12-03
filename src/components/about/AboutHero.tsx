@@ -36,7 +36,7 @@ function useTypewriter(phrases: string[], typingSpeed = 75, pauseMs = 1600) {
 
 // ─── Quick stats ──────────────────────────────────────────────────────────────
 const STATS = [
-  { value: '8+',  label: 'Years exp.' },
+  { value: '11+', label: 'Years exp.' },
   { value: '50+', label: 'Projects' },
   { value: '15+', label: 'Brands' },
   { value: '3',   label: 'Countries' },
@@ -184,7 +184,7 @@ export default function AboutHero() {
               marginBottom: '2.5rem',
             }}
           >
-            Results-driven Frontend Lead with 8+ years building fast, polished
+            Results-driven Frontend Lead with 11+ years building fast, polished
             digital products across e-commerce, enterprise, and WebAR. Based
             in Bangalore — working globally.
           </p>

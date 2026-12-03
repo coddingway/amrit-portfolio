@@ -234,7 +234,7 @@ export default function HeroSection() {
             className="max-w-sm md:max-w-md text-sm md:text-base font-light mb-10"
             style={{ color: 'var(--color-muted)', lineHeight: 1.75, opacity: 0 }}
           >
-            From Notepad to AI agents. 8 years shipping products for HUL,
+            From Notepad to AI agents. 11 years shipping products for HUL,
             Infosys, and Wipro — across India, Canada, and Australia.
             The web I build converts.{' '}
             <span style={{ fontStyle: 'italic', color: 'oklch(0.50 0 0)' }}>Still learning.</span>

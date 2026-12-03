@@ -96,7 +96,7 @@ export default function AiStance() {
               },
               {
                 heading: 'The web I build converts.',
-                body:    'Not because an LLM suggested it. Because 8 years of shipping taught me what makes users stay, trust, and buy.',
+                body:    'Not because an LLM suggested it. Because 11 years of shipping taught me what makes users stay, trust, and buy.',
               },
               {
                 heading: 'Still learning.',

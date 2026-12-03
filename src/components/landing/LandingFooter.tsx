@@ -241,7 +241,7 @@ export default function LandingFooter() {
             margin:       '0 auto 2.8rem',
           }}
         >
-          Frontend Lead with 8+ years turning complex ideas into fast,
+          Frontend Lead with 11+ years turning complex ideas into fast,
           polished products. Open to freelance builds, collaborations, and
           full-time opportunities.
         </p>
