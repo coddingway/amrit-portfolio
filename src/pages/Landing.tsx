@@ -25,11 +25,11 @@ export default function Landing() {
     <main>
       <HeroSection />
       <StatsStrip />
-      <TransformationStory />
       <ClientLogoStrip />
       <FeaturedWork />
-      <AiStance />
+      <TransformationStory />
       <SkillsCarousel />
+      <AiStance />
       <FootballTeaser />
       <PhotographyTeaser />
       <LandingFooter />
