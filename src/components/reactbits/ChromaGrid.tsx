@@ -1,4 +1,3 @@
-import { useRef } from 'react'
 import './ChromaGrid.css'
 
 export interface ChromaItem {
@@ -15,7 +14,6 @@ export interface ChromaItem {
 interface Props {
   items: ChromaItem[]
   className?: string
-  radius?: number
   columns?: number
   onCardClick?: (url: string) => void
 }
@@ -23,36 +21,9 @@ interface Props {
 export function ChromaGrid({
   items,
   className = '',
-  radius = 300,
   columns = 3,
   onCardClick,
 }: Props) {
-  const rootRef = useRef<HTMLDivElement>(null)
-  const cardRefs = useRef<(HTMLElement | null)[]>([])
-
-  const handleMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    const r = rootRef.current!.getBoundingClientRect()
-    const mx = e.clientX - r.left
-    const my = e.clientY - r.top
-
-    cardRefs.current.forEach(card => {
-      if (!card) return
-      const cr = card.getBoundingClientRect()
-      const cx = cr.left - r.left + cr.width / 2
-      const cy = cr.top - r.top + cr.height / 2
-      const dist = Math.sqrt((mx - cx) ** 2 + (my - cy) ** 2)
-      const t = Math.max(0, Math.min(1, (dist - radius * 0.15) / (radius * 0.85)))
-      card.style.filter = `grayscale(${t}) brightness(${1 - t * 0.25})`
-    })
-  }
-
-  const handleLeave = () => {
-    cardRefs.current.forEach(card => {
-      if (!card) return
-      card.style.filter = ''
-    })
-  }
-
   const handleCardMove = (e: React.MouseEvent<HTMLElement>) => {
     const card = e.currentTarget
     const rect = card.getBoundingClientRect()
@@ -62,16 +33,12 @@ export function ChromaGrid({
 
   return (
     <div
-      ref={rootRef}
       className={`chroma-grid ${className}`}
       style={{ '--cols': columns } as React.CSSProperties}
-      onPointerMove={handleMove}
-      onPointerLeave={handleLeave}
     >
       {items.map((c, i) => (
         <article
           key={i}
-          ref={(el: HTMLElement | null) => { cardRefs.current[i] = el }}
           className="chroma-card"
           onMouseMove={handleCardMove}
           onClick={() => c.url && onCardClick?.(c.url)}

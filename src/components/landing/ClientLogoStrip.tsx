@@ -4,11 +4,32 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const CLIENTS = [
-  { name: 'Unilever',  src: '/logo-unilever.svg',  invert: true  },
-  { name: 'HAL',       src: '/logo-hal.png',        invert: true  },
-  { name: 'BEL',       src: '/logo-bel.png',        invert: true  },
-  { name: 'Langoor',   src: '/logo-langoor.png',    invert: true  },
+// ponytail: no `src` → text wordmark (logo assets blocked by the client's CDN). Drop a file in /public/logos and add `src` to swap.
+const CLIENTS: { name: string; src?: string }[] = [
+  { name: 'Unilever',             src: '/logo-unilever.svg' },
+  { name: 'Wipro',                src: '/logos/wipro.svg' },
+  { name: 'Infosys Finacle',      src: '/logos/finacle.png' },
+  { name: 'EdgeVerve' },
+  { name: 'HAL',                  src: '/logo-hal.png' },
+  { name: 'BEL',                  src: '/logo-bel.png' },
+  { name: '7-Eleven',             src: '/logos/7eleven.png' },
+  { name: 'iD Fresh Food',        src: '/logos/idfresh.png' },
+  { name: 'NetBramha',            src: '/logos/netbramha.svg' },
+  { name: 'LS Digital',           src: '/logos/lsdigital.png' },
+  { name: 'Zimson',               src: '/logos/zimson.png' },
+  { name: 'Juice Cosmetics',      src: '/logos/juice.svg' },
+  { name: 'Celegence',            src: '/logos/celegence.svg' },
+  { name: 'iCompaz' },
+  { name: 'The Piano Works',      src: '/logos/pianoworks.svg' },
+  { name: 'The Out Factory',      src: '/logos/outfactory.svg' },
+  { name: 'Quantra',              src: '/logos/quantra.svg' },
+  { name: 'MIROR',                src: '/logos/miror.png' },
+  { name: 'Radiance Renewables',  src: '/logos/radiance.png' },
+  { name: 'Plasma Waters',        src: '/logos/plasmawaters.png' },
+  { name: 'Ganadeesha',           src: '/logos/ganadeesha.png' },
+  { name: 'Mapping Malnad',       src: '/logos/mappingmalnad.png' },
+  { name: 'Leader Life Sciences' },
+  { name: 'Langoor',              src: '/logo-langoor.png' },
 ]
 
 // Duplicate for seamless marquee loop
@@ -48,7 +69,7 @@ export default function ClientLogoStrip() {
     const totalWidth = track.scrollWidth / 3   // 3 copies
     const tween = gsap.to(track, {
       x:        -totalWidth,
-      duration: 28,
+      duration: CLIENTS.length * 4,
       ease:     'none',
       repeat:   -1,
     })
@@ -140,19 +161,33 @@ export default function ClientLogoStrip() {
               onMouseEnter={e => { (e.currentTarget as HTMLDivElement).style.opacity = '0.85' }}
               onMouseLeave={e => { (e.currentTarget as HTMLDivElement).style.opacity = '0.35' }}
             >
-              <img
-                src={c.src}
-                alt={c.name}
-                style={{
-                  height:   '100%',
-                  width:    'auto',
-                  maxWidth: 'clamp(80px, 10vw, 140px)',
-                  objectFit: 'contain',
-                  filter:   c.invert ? 'brightness(0) invert(1)' : 'none',
-                  userSelect: 'none',
-                  pointerEvents: 'none',
-                }}
-              />
+              {c.src ? (
+                <img
+                  src={c.src}
+                  alt={c.name}
+                  style={{
+                    height:   '100%',
+                    width:    'auto',
+                    maxWidth: 'clamp(80px, 10vw, 140px)',
+                    objectFit: 'contain',
+                    filter:   'brightness(0) invert(1)',
+                    userSelect: 'none',
+                    pointerEvents: 'none',
+                  }}
+                />
+              ) : (
+                <span style={{
+                  fontFamily:    "'Inter', sans-serif",
+                  fontWeight:    800,
+                  fontSize:      'clamp(1rem, 1.6vw, 1.35rem)',
+                  letterSpacing: '-0.02em',
+                  color:         '#fff',
+                  whiteSpace:    'nowrap',
+                  userSelect:    'none',
+                }}>
+                  {c.name}
+                </span>
+              )}
             </div>
           ))}
         </div>

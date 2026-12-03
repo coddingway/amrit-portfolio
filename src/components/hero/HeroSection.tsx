@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import SoftAurora from './SoftAurora'
 import TransitionLink from '../TransitionLink'
+import { FaGithub, FaLinkedin } from 'react-icons/fa'
 
 export default function HeroSection() {
   const sectionRef  = useRef<HTMLElement>(null)
@@ -145,7 +146,7 @@ export default function HeroSection() {
               style={{
                 display:       'block',
                 fontFamily:    "'Inter', sans-serif",
-                fontWeight:    800,
+                fontWeight:    400,
                 fontSize:      'clamp(3.8rem, 11.5vw, 9.5rem)',
                 lineHeight:    0.9,
                 letterSpacing: '-0.03em',
@@ -162,7 +163,7 @@ export default function HeroSection() {
               style={{
                 display:       'block',
                 fontFamily:    "'Inter', sans-serif",
-                fontWeight:    800,
+                fontWeight:    400,
                 fontSize:      'clamp(3.8rem, 11.5vw, 9.5rem)',
                 lineHeight:    0.9,
                 letterSpacing: '-0.03em',
@@ -266,6 +267,23 @@ export default function HeroSection() {
             >
               About me
             </TransitionLink>
+
+            {[
+              { label: 'GitHub',   href: 'https://github.com/coddingway',          Icon: FaGithub },
+              { label: 'LinkedIn', href: 'https://www.linkedin.com/in/amritpodder', Icon: FaLinkedin },
+            ].map(({ label, href, Icon }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={label}
+                className="inline-flex items-center justify-center w-10 h-10 rounded-full border transition-colors duration-200 hover:text-white"
+                style={{ borderColor: 'rgba(255,255,255,0.12)', color: 'var(--color-muted)' }}
+              >
+                <Icon size={16} />
+              </a>
+            ))}
           </div>
         </div>
 

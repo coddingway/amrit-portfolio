@@ -31,7 +31,6 @@
   border: 1px solid #333;
   transition: border-color 0.3s ease, filter 0.35s ease;
   background: var(--card-gradient);
-  filter: grayscale(1) brightness(0.75);
 
   --mouse-x: 50%;
   --mouse-y: 50%;
@@ -40,6 +39,10 @@
 
 .chroma-card:hover {
   border-color: var(--card-border);
+}
+
+.chroma-grid:has(.chroma-card:hover) .chroma-card:not(:hover) {
+  filter: grayscale(1) brightness(0.75);
 }
 
 .chroma-card::before {

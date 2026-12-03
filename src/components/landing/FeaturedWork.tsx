@@ -100,7 +100,6 @@ export default function FeaturedWork() {
       <div className="px-6 md:px-14 lg:px-24">
         <ChromaGrid
           items={items}
-          radius={320}
           columns={4}
           onCardClick={url => navigate(url)}
         />

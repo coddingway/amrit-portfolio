@@ -6,6 +6,7 @@ import Work from './pages/Work'
 import WorkDetail from './pages/WorkDetail'
 import Football from './pages/Football'
 import ContactPage from './pages/ContactPage'
+import NotFound from './pages/NotFound'
 
 export const router = createBrowserRouter([
   {
@@ -18,6 +19,7 @@ export const router = createBrowserRouter([
       { path: 'work/:slug',   element: <WorkDetail /> },
       { path: 'football',     element: <Football /> },
       { path: 'contact',      element: <ContactPage /> },
+      { path: '*',            element: <NotFound /> },
     ],
   },
 ])

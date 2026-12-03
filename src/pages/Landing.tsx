@@ -5,6 +5,7 @@ import ClientLogoStrip from '../components/landing/ClientLogoStrip'
 import FeaturedWork from '../components/landing/FeaturedWork'
 import AiStance from '../components/landing/AiStance'
 import SkillsCarousel from '../components/landing/SkillsCarousel'
+import LabsSection from '../components/landing/LabsSection'
 import FootballTeaser from '../components/landing/FootballTeaser'
 import PhotographyTeaser from '../components/landing/PhotographyTeaser'
 import LandingFooter from '../components/landing/LandingFooter'
@@ -30,6 +31,7 @@ export default function Landing() {
       <TransformationStory />
       <SkillsCarousel />
       <AiStance />
+      <LabsSection />
       <FootballTeaser />
       <PhotographyTeaser />
       <LandingFooter />
