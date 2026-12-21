@@ -188,7 +188,7 @@ export default function HeroSection() {
                 lineHeight:    1.2,
               }}
             >
-              Frontend Lead &amp;
+              Full Stack Developer &amp;
             </span>
           </div>
 
@@ -482,7 +482,7 @@ function PhotoCard() {
           fontWeight: 500,
           marginBottom: '0.25rem',
         }}>
-          Frontend Lead · Design Engineer
+          Full Stack Developer · Design Engineer
         </p>
         <p style={{ fontSize: '0.65rem', color: '--color-muted' }}>
           📍 Bengaluru, India

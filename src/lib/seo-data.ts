@@ -2,7 +2,7 @@ import type { Project } from '../data/projects'
 
 export const SITE = 'https://amritpodder.dev'
 export const DEFAULT_IMAGE = '/og-image.jpg'
-export const DEFAULT_IMAGE_ALT = 'Amrit Podder, Frontend Lead in Bengaluru — portrait with name and title'
+export const DEFAULT_IMAGE_ALT = 'Amrit Podder, Full Stack Developer in Bengaluru — portrait with name and title'
 
 export interface Seo {
   title: string
@@ -18,13 +18,13 @@ export interface Seo {
 export const PAGES = {
   home: {
     title: 'Amrit Podder — Full Stack Developer',
-    description: '11+ years shipping high-converting web experiences for Unilever, Infosys and Wipro. Shopify, React, Next.js, WordPress — plus AI-built experiments in the Labs.',
+    description: '11+ years shipping high-converting web and mobile experiences for Unilever, Infosys and Wipro. React, React Native, Next.js, Shopify, WordPress — plus AI-built experiments in the Labs.',
     path: '/',
     type: 'profile',
   },
   about: {
-    title: 'About — Amrit Podder, Frontend Lead',
-    description: 'From Notepad to AI agents: 11+ years as a frontend engineer and lead. Career timeline, skills, toolkit and how I work with design and product teams.',
+    title: 'About — Amrit Podder, Full Stack Developer',
+    description: 'From Notepad to AI agents: 11+ years building for web and mobile, from frontend lead to full stack. Career timeline, skills, toolkit and how I work with design and product teams.',
     path: '/about',
     type: 'profile',
   },
@@ -40,7 +40,7 @@ export const PAGES = {
   },
   contact: {
     title: 'Contact — Hire Amrit Podder',
-    description: 'Got a project, role or idea? Reach out to Amrit Podder, Frontend Lead in Bengaluru, for frontend, Shopify, React and Next.js work.',
+    description: 'Got a project, role or idea? Reach out to Amrit Podder, Full Stack Developer in Bengaluru, for web and mobile work — React, React Native, Next.js and Shopify.',
     path: '/contact',
   },
   notFound: {

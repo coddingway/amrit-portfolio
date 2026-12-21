@@ -258,7 +258,7 @@ export default function AboutHero() {
             {/* Headshot photo */}
             <img
               src="/amrit-podder.jpg"
-              alt="Portrait of Amrit Podder, Frontend Lead"
+              alt="Portrait of Amrit Podder, Full Stack Developer"
               style={{
                 position:   'absolute',
                 inset:      0,
