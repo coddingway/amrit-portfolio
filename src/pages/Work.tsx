@@ -3,18 +3,19 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import TransitionLink from '../components/TransitionLink'
 import { PROJECTS } from '../data/projects'
+import { useSeo } from '../lib/seo'
 
 gsap.registerPlugin(ScrollTrigger)
 
 const FILTERS = ['All', 'E-Commerce', 'WordPress', 'Headless', 'Enterprise', 'WebAR', 'UI Dev']
 
 // ─── Visual backgrounds per project ──────────────────────────────────────────
-function ProjectVisual({ visual, coverImage }: { visual: string; coverImage?: string }) {
+function ProjectVisual({ visual, coverImage, alt = '' }: { visual: string; coverImage?: string; alt?: string }) {
   if (coverImage) {
     return (
       <img
         src={coverImage}
-        alt=""
+        alt={alt}
         style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center top' }}
       />
     )
@@ -140,7 +141,7 @@ function ProjectCard({ project }: { project: typeof PROJECTS[0] }) {
       }}
     >
       {/* Visual background */}
-      <ProjectVisual visual={project.visual} coverImage={project.coverImage} />
+      <ProjectVisual visual={project.visual} coverImage={project.coverImage} alt={`${project.title} — ${project.client} website`} />
 
       {/* Always-visible bottom label */}
       <div style={{
@@ -275,6 +276,11 @@ function ProjectCard({ project }: { project: typeof PROJECTS[0] }) {
 
 // ─── Main Work page ───────────────────────────────────────────────────────────
 export default function Work() {
+  useSeo({
+    title: 'Work — Case Studies | Amrit Podder',
+    description: '28 case studies across Shopify e-commerce, headless builds, WordPress, enterprise platforms and WebAR for Unilever, Wipro, Infosys Finacle, 7-Eleven and more.',
+    path: '/work',
+  })
   const [activeFilter, setActiveFilter] = useState('All')
   const headerRef = useRef<HTMLDivElement>(null)
   const gridRef   = useRef<HTMLDivElement>(null)

@@ -1,6 +1,13 @@
 import TransitionLink from '../components/TransitionLink'
+import { useSeo } from '../lib/seo'
 
 export default function NotFound() {
+  useSeo({
+    title: 'Page not found | Amrit Podder',
+    description: 'This page does not exist. Head back to the homepage.',
+    path: '/404',
+    noindex: true,
+  })
   return (
     <main
       className="flex flex-col items-center justify-center text-center px-6"

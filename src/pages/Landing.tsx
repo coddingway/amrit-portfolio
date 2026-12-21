@@ -9,6 +9,7 @@ import LabsSection from '../components/landing/LabsSection'
 import FootballTeaser from '../components/landing/FootballTeaser'
 import PhotographyTeaser from '../components/landing/PhotographyTeaser'
 import LandingFooter from '../components/landing/LandingFooter'
+import { useSeo } from '../lib/seo'
 
 /**
  * Landing page — composed section by section.
@@ -22,6 +23,12 @@ import LandingFooter from '../components/landing/LandingFooter'
  * Step 12 ✅  LandingFooter      (Calendly booking + LinkedIn + nav + copyright)
  */
 export default function Landing() {
+  useSeo({
+    title: 'Amrit Podder — Frontend Lead & Web Engineer',
+    description: '11+ years shipping high-converting web experiences for Unilever, Infosys and Wipro. Shopify, React, Next.js, WordPress — plus AI-built experiments in the Labs.',
+    path: '/',
+    type: 'profile',
+  })
   return (
     <main>
       <HeroSection />

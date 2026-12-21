@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import TransitionLink from '../components/TransitionLink'
+import { useSeo } from '../lib/seo'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -115,6 +116,11 @@ const TIMELINE = [
 
 // ─── Main page ────────────────────────────────────────────────────────────────
 export default function Football() {
+  useSeo({
+    title: 'Football — Mia San Mia | Amrit Podder',
+    description: 'Beyond the screen: my love for FC Bayern München and the beautiful game.',
+    path: '/football',
+  })
   const heroRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -317,7 +323,7 @@ export default function Football() {
             }}>
               {/* Club header */}
               <div style={{ display:'flex', alignItems:'center', gap:'1.2rem', marginBottom:'1.5rem', paddingBottom:'1.2rem', borderBottom:`1.5px solid ${RD}` }}>
-                <img src="/fcb-crest.png" alt="FCB" style={{ width:'56px', height:'auto', flexShrink:0 }}/>
+                <img src="/fcb-crest.png" alt="FC Bayern München crest" style={{ width:'56px', height:'auto', flexShrink:0 }}/>
                 <div>
                   <h2 style={{
                     fontFamily:    "'Inter',sans-serif",

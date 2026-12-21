@@ -5,20 +5,21 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import TransitionLink from '../components/TransitionLink'
 import BeforeAfterSlider from '../components/BeforeAfterSlider'
 import { getProject, getAdjacentProjects } from '../data/projects'
+import { useSeo } from '../lib/seo'
 
 const PLACEHOLDER_BEFORE = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='675'%3E%3Crect width='1200' height='675' fill='%230f0f14'/%3E%3Ctext x='600' y='338' text-anchor='middle' dominant-baseline='middle' font-family='system-ui' font-size='28' fill='%23333' letter-spacing='10'%3EBEFORE%3C/text%3E%3C/svg%3E"
 
 gsap.registerPlugin(ScrollTrigger)
 
 // Re-use the same visual components from Work.tsx inline
-function ProjectVisual({ visual, coverImage, style }: { visual: string; coverImage?: string; style?: React.CSSProperties }) {
+function ProjectVisual({ visual, coverImage, style, alt = '' }: { visual: string; coverImage?: string; alt?: string; style?: React.CSSProperties }) {
   const base: React.CSSProperties = { position: 'absolute', inset: 0, ...style }
 
   if (coverImage) {
     return (
       <img
         src={coverImage}
-        alt=""
+        alt={alt}
         style={{ ...base, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center top' }}
       />
     )
@@ -109,6 +110,14 @@ export default function WorkDetail() {
   const { slug } = useParams<{ slug: string }>()
   const project  = slug ? getProject(slug) : null
   const { prev, next } = slug ? getAdjacentProjects(slug) : { prev: null, next: null }
+  useSeo({
+    title: project ? `${project.title} — ${project.category} Case Study | Amrit Podder` : 'Case study | Amrit Podder',
+    description: project?.desc ?? 'Case study by Amrit Podder.',
+    path: `/work/${slug ?? ''}`,
+    type: 'article',
+    image: project?.coverImage,
+    imageAlt: project ? `${project.title} for ${project.client}` : undefined,
+  })
 
   const heroRef    = useRef<HTMLDivElement>(null)
   const metaRef    = useRef<HTMLDivElement>(null)
@@ -185,7 +194,7 @@ export default function WorkDetail() {
           marginTop:  0,
         }}
       >
-        <ProjectVisual visual={project.visual} coverImage={project.coverImage} />
+        <ProjectVisual visual={project.visual} coverImage={project.coverImage} alt={`${project.title} — ${project.client} website`} />
 
         {/* Dark overlay — top for button legibility, bottom for text */}
         <div style={{

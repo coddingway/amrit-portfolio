@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import LandingFooter from '../components/landing/LandingFooter'
+import { useSeo } from '../lib/seo'
 
 // ─────────────────────────────────────────────────────────────────────────────
 // 📊  GOOGLE SHEETS SETUP
@@ -338,7 +339,7 @@ function ContactPhotoCard() {
       {/* Photo — show from waist up */}
       <img
         src="/amrit-lego.png"
-        alt="Amrit Podder"
+        alt="Amrit Podder — LEGO minifigure portrait"
         style={{
           position:       'absolute',
           inset:          0,
@@ -409,6 +410,11 @@ function ContactPhotoCard() {
 type FormState = 'idle' | 'submitting' | 'success' | 'error'
 
 export default function ContactPage() {
+  useSeo({
+    title: 'Contact — Hire Amrit Podder',
+    description: 'Got a project, role or idea? Reach out to Amrit Podder, Frontend Lead in Bengaluru, for frontend, Shopify, React and Next.js work.',
+    path: '/contact',
+  })
   const pageRef    = useRef<HTMLElement>(null)
   const successRef = useRef<HTMLDivElement>(null)
   const formRef    = useRef<HTMLFormElement>(null)
