@@ -3,7 +3,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import TransitionLink from '../components/TransitionLink'
 import { PROJECTS } from '../data/projects'
-import { useSeo } from '../lib/seo'
+import { PAGES, useSeo } from '../lib/seo'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -276,11 +276,7 @@ function ProjectCard({ project }: { project: typeof PROJECTS[0] }) {
 
 // ─── Main Work page ───────────────────────────────────────────────────────────
 export default function Work() {
-  useSeo({
-    title: 'Work — Case Studies | Amrit Podder',
-    description: '28 case studies across Shopify e-commerce, headless builds, WordPress, enterprise platforms and WebAR for Unilever, Wipro, Infosys Finacle, 7-Eleven and more.',
-    path: '/work',
-  })
+  useSeo(PAGES.work)
   const [activeFilter, setActiveFilter] = useState('All')
   const headerRef = useRef<HTMLDivElement>(null)
   const gridRef   = useRef<HTMLDivElement>(null)

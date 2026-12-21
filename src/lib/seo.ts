@@ -1,19 +1,8 @@
 import { useEffect } from 'react'
+import { SITE, DEFAULT_IMAGE, DEFAULT_IMAGE_ALT, absUrl, type Seo } from './seo-data'
 
-const SITE = 'https://amritpodder.dev'
-const DEFAULT_IMAGE = `${SITE}/og-image.jpg`
+export { PAGES, projectSeo } from './seo-data'
 
-interface Seo {
-  title: string
-  description: string
-  path: string
-  image?: string
-  imageAlt?: string
-  type?: string
-  noindex?: boolean
-}
-
-// ponytail: client-side tags — Google renders JS; social scrapers see index.html defaults. Prerender if per-page social cards matter.
 function setMeta(attr: 'name' | 'property', key: string, content: string) {
   let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`)
   if (!el) {
@@ -27,8 +16,8 @@ function setMeta(attr: 'name' | 'property', key: string, content: string) {
 export function useSeo({ title, description, path, image, imageAlt, type = 'website', noindex }: Seo) {
   useEffect(() => {
     const url = SITE + path
-    const img = image ? (image.startsWith('http') ? image : SITE + image) : DEFAULT_IMAGE
-    const alt = imageAlt ?? title
+    const img = absUrl(image ?? DEFAULT_IMAGE)
+    const alt = imageAlt ?? (image ? title : DEFAULT_IMAGE_ALT)
 
     document.title = title
     setMeta('name', 'description', description)

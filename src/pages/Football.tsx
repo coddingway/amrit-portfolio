@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import TransitionLink from '../components/TransitionLink'
-import { useSeo } from '../lib/seo'
+import { PAGES, useSeo } from '../lib/seo'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -116,11 +116,7 @@ const TIMELINE = [
 
 // ─── Main page ────────────────────────────────────────────────────────────────
 export default function Football() {
-  useSeo({
-    title: 'Football — Mia San Mia | Amrit Podder',
-    description: 'Beyond the screen: my love for FC Bayern München and the beautiful game.',
-    path: '/football',
-  })
+  useSeo(PAGES.football)
   const heroRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {

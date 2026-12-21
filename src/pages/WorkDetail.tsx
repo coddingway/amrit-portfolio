@@ -5,7 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import TransitionLink from '../components/TransitionLink'
 import BeforeAfterSlider from '../components/BeforeAfterSlider'
 import { getProject, getAdjacentProjects } from '../data/projects'
-import { useSeo } from '../lib/seo'
+import { PAGES, projectSeo, useSeo } from '../lib/seo'
 
 const PLACEHOLDER_BEFORE = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='675'%3E%3Crect width='1200' height='675' fill='%230f0f14'/%3E%3Ctext x='600' y='338' text-anchor='middle' dominant-baseline='middle' font-family='system-ui' font-size='28' fill='%23333' letter-spacing='10'%3EBEFORE%3C/text%3E%3C/svg%3E"
 
@@ -110,14 +110,7 @@ export default function WorkDetail() {
   const { slug } = useParams<{ slug: string }>()
   const project  = slug ? getProject(slug) : null
   const { prev, next } = slug ? getAdjacentProjects(slug) : { prev: null, next: null }
-  useSeo({
-    title: project ? `${project.title} — ${project.category} Case Study | Amrit Podder` : 'Case study | Amrit Podder',
-    description: project?.desc ?? 'Case study by Amrit Podder.',
-    path: `/work/${slug ?? ''}`,
-    type: 'article',
-    image: project?.coverImage,
-    imageAlt: project ? `${project.title} for ${project.client}` : undefined,
-  })
+  useSeo(project ? projectSeo(project) : PAGES.notFound)
 
   const heroRef    = useRef<HTMLDivElement>(null)
   const metaRef    = useRef<HTMLDivElement>(null)

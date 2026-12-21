@@ -2,7 +2,7 @@ import AboutHero from '../components/about/AboutHero'
 import ExperienceTimeline from '../components/about/ExperienceTimeline'
 import EducationSection from '../components/about/EducationSection'
 import AboutCTA from '../components/about/AboutCTA'
-import { useSeo } from '../lib/seo'
+import { PAGES, useSeo } from '../lib/seo'
 
 /**
  * About page — Steps 13–16
@@ -13,14 +13,7 @@ import { useSeo } from '../lib/seo'
  * Step 16 ✅  AboutCTA           (Calendly booking + contact link)
  */
 export default function About() {
-  useSeo({
-    title: 'About — Amrit Podder, Frontend Lead',
-    description: 'From Notepad to AI agents: 11+ years as a frontend engineer and lead. Career timeline, skills, toolkit and how I work with design and product teams.',
-    path: '/about',
-    type: 'profile',
-    image: '/amrit-podder.jpg',
-    imageAlt: 'Portrait of Amrit Podder',
-  })
+  useSeo(PAGES.about)
   return (
     <main>
       <AboutHero />
