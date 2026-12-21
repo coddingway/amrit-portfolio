@@ -17,7 +17,7 @@ export interface Seo {
 // Single source for page meta: used by useSeo at runtime and by the prerender step in vite.config.ts.
 export const PAGES = {
   home: {
-    title: 'Amrit Podder — Frontend Lead & Web Engineer',
+    title: 'Amrit Podder — Full Stack Developer',
     description: '11+ years shipping high-converting web experiences for Unilever, Infosys and Wipro. Shopify, React, Next.js, WordPress — plus AI-built experiments in the Labs.',
     path: '/',
     type: 'profile',
