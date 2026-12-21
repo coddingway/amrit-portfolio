@@ -17,13 +17,13 @@ export interface Seo {
 // Single source for page meta: used by useSeo at runtime and by the prerender step in vite.config.ts.
 export const PAGES = {
   home: {
-    title: 'Amrit Podder — Full Stack Developer',
+    title: 'Amrit Podder — Full Stack Developer, 11+ Years Experience',
     description: '11+ years shipping high-converting web and mobile experiences for Unilever, Infosys and Wipro. React, React Native, Next.js, Shopify, WordPress — plus AI-built experiments in the Labs.',
     path: '/',
     type: 'profile',
   },
   about: {
-    title: 'About — Amrit Podder, Full Stack Developer',
+    title: 'About — Amrit Podder, Full Stack Developer with 11+ Years Experience',
     description: 'From Notepad to AI agents: 11+ years building for web and mobile, from frontend lead to full stack. Career timeline, skills, toolkit and how I work with design and product teams.',
     path: '/about',
     type: 'profile',
